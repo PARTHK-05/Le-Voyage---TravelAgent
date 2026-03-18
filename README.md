@@ -12,6 +12,49 @@ The codebase is organized as a monorepo with `frontend/`, `backend/`, and `exten
 
 This repository is in active development. Core planning and AI pipelines are implemented and functional, with some mixed maturity areas (legacy routes, duplicated dependencies, and hardcoded API base URLs) documented below.
 
+## Project Explanation
+
+Le Voyage is designed to reduce the time and effort required to plan meaningful trips. Instead of manually collecting destinations, checking transport options, finding food, and organizing group decisions across multiple apps, this platform brings everything into one AI-assisted workflow.
+
+### What Problem It Solves
+
+Traditional travel planning is fragmented:
+
+- discovery happens on social media
+- budgeting happens in notes or spreadsheets
+- itinerary planning happens manually
+- group coordination happens in chat apps
+
+Le Voyage combines these workflows into a single planning system where users can discover, save, generate, and refine travel plans with collaborative support.
+
+### How Users Experience the Product
+
+1. A user signs up and sets travel preferences.
+2. They discover destination ideas in the dashboard through AI prompts.
+3. They generate discovery plans and day wise itinerary suggestions.
+4. They can ask itinerary specific chat questions for refinement.
+5. They store final trips, budgets, and notes in persistent trip workspaces.
+6. For social content, they use the Chrome extension to analyze a YouTube/Instagram post and save places directly.
+7. They collaborate with others through group trips and pooled budget contributions.
+8. After planning or travel, they generate narrative memories in the Memory Book feature.
+
+### End-to-End System Flow
+
+1. Frontend captures user input and sends requests to backend APIs.
+2. Backend controllers validate request data and route logic to services or AI agents.
+3. AI agents use Groq and Gemini based prompt pipelines to generate travel outputs.
+4. Travel helper tools call external providers for transport, food, and accommodation context.
+5. MongoDB stores user accounts, saved places, trips, and group trip records.
+6. Responses return to frontend for interactive planning UI rendering.
+7. Chrome extension uses the same backend for auth, place analysis, and save operations.
+
+### Why the Architecture Matters
+
+- Separation of concerns: routes, controllers, services, and agents are split by responsibility.
+- Reusable AI pipeline: planners, discovery, and memory features can evolve independently.
+- Multi-surface integration: web app and extension share the same domain data.
+- Scalable feature growth: new planner modules can be added without rewriting core auth and trip persistence.
+
 ## Key Features
 
 - Authentication with JWT (signup/login) and protected trip APIs.
